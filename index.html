@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f20">
+<title>RAVENORA | Official</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080f20;
+  --panel:#101b30;
+  --blue:#4c9cff;
+  --text:#f4f7ff;
+  --muted:#8c9bb5;
+  --line:rgba(255,255,255,.09);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:105px;
+}
+button {font-family:inherit;cursor:pointer}
+.english {font-family:'Manrope',sans-serif;letter-spacing:.5px}
+header {
+  height:75px;padding:0 23px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:rgba(8,15,32,.92);
+  backdrop-filter:blur(16px);z-index:5;
+}
+.brand {display:flex;align-items:center;gap:11px}
+.logo {
+  width:39px;height:39px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#64b3ff,#2465d7);
+  color:white;font:800 23px 'Manrope';
+  box-shadow:0 5px 22px #287de955;
+}
+.brand-name {font:800 17px 'Manrope';letter-spacing:1.5px}
+.status {font-size:11px;color:var(--blue)}
+main {max-width:650px;margin:auto;padding:28px 21px}
+.page {display:none;animation:show .3s ease}
+.page.active {display:block}
+@keyframes show {
+ from {opacity:0;transform:translateY(9px)}
+ to {opacity:1;transform:translateY(0)}
+}
+.hero {
+ min-height:390px;border:1px solid var(--line);
+ border-radius:27px;padding:37px 25px;
+ background:radial-gradient(ellipse at 85% 5%,#1b467b77,transparent 52%),linear-gradient(145deg,#142745,#0b1427 70%);
+ display:flex;flex-direction:column;justify-content:center;
+ position:relative;overflow:hidden;
+}
+.hero:after {
+ content:"R";position:absolute;left:-12px;bottom:-90px;
+ font:800 280px 'Manrope';color:#ffffff08;
+ pointer-events:none;
+}
+.tag {
+ display:inline-flex;align-items:center;gap:8px;
+ color:#80bdff;font-size:11px;letter-spacing:1px;
+ margin-bottom:23px;
+}
+.dot {width:7px;height:7px;border-radius:50%;background:#55a7ff;box-shadow:0 0 12px #55a7ff}
+.hero h1 {font:800 clamp(34px,9vw,53px) 'Manrope';letter-spacing:1px;direction:ltr;text-align:right}
+.hero h1 span {color:var(--blue)}
+.hero h2 {font-size:19px;margin-top:17px;font-weight:600}
+.hero p {color:var(--muted);font-size:13px;line-height:2.2;margin-top:12px;max-width:330px}
+.primary {
+ border:0;border-radius:13px;padding:13px 21px;
+ color:white;background:linear-gradient(110deg,#398fff,#2869db);
+ font-weight:700;margin-top:25px;width:max-content;
+ box-shadow:0 7px 25px #2679e933;
+}
+.section-title {margin:32px 0 16px;font-size:17px;font-weight:700}
+.section-title small {display:block;color:var(--muted);font:11px 'Manrope';margin-top:4px}
+.card {
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:20px;margin-bottom:13px;
+}
+.card h3 {font-size:15px;margin-bottom:8px}
+.card p {font-size:12px;color:var(--muted);line-height:2}
+.icon {
+ width:39px;height:39px;display:grid;place-items:center;
+ border-radius:12px;background:#398fff1b;color:#69b2ff;
+ font-size:18px;margin-bottom:15px;
+}
+.page-heading {font-size:25px;font-weight:800;margin:10px 0 8px}
+.subtitle {font-size:12px;color:var(--muted);line-height:2;margin-bottom:24px}
+.info-row {
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--line);padding:15px 0;font-size:13px;
+}
+.info-row:last-child {border:0}
+.info-row span:last-child {color:var(--blue)}
+.contact-link {
+ display:flex;justify-content:space-between;align-items:center;
+ color:var(--text);text-decoration:none;padding:17px 0;
+ border-bottom:1px solid var(--line);font-size:13px;
+}
+nav {
+ position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
+ width:calc(100% - 30px);max-width:520px;
+ background:rgba(18,29,49,.94);backdrop-filter:blur(20px);
+ border:1px solid #ffffff17;border-radius:21px;
+ padding:9px;display:grid;grid-template-columns:repeat(4,1fr);
+ z-index:10;box-shadow:0 12px 40px #0006;
+}
+nav button {
+ background:none;border:0;color:#8290a8;
+ display:flex;flex-direction:column;align-items:center;
+ gap:5px;padding:8px 2px;font-size:10px;
+ transition:.2s;
+}
+nav button .nav-icon {font-size:19px}
+nav button.active {
+ color:#70b5ff;background:#398fff18;border-radius:14px;
+}
+footer {text-align:center;color:#65738b;font:10px 'Manrope';margin-top:38px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">R</div>
+  <div>
+   <div class="brand-name english">RAVENORA</div>
+   <div class="status">Official Website</div>
+  </div>
+ </div>
+ <div class="english" style="font-size:11px;color:#8c9bb5">EST. 2026</div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="tag"><span class="dot"></span> WELCOME TO OUR WORLD</div>
+  <h1 class="english">RAVEN<span>ORA.</span></h1>
+  <h2>به دنیای ما خوش اومدی.</h2>
+  <p>اینجا خانه رسمی RAVENORA است؛ جایی برای آشنایی با کانال، محتوا و دنیای ما.</p>
+  <button class="primary" onclick="showPage('about')">بیشتر بشناس ←</button>
+ </div>
+ <h3 class="section-title">به RAVENORA خوش آمدی
+  <small class="english">DISCOVER MORE</small>
+ </h3>
+ <div class="card">
+  <div class="icon">✦</div>
+  <h3>یک دنیای متفاوت</h3>
+  <p>برای آشنایی بیشتر با ما، بخش‌های مختلف سایت را ببین.</p>
+ </div>
+</section>
+
+<section class="page" id="about">
+ <h1 class="page-heading">درباره ما</h1>
+ <p class="subtitle english">ABOUT RAVENORA</p>
+ <div class="card">
+  <div class="icon">R</div>
+  <h3 class="english">RAVENORA</h3>
+  <p>RAVENORA یک مجموعه مستقل با هویت و سبک اختصاصی است. اینجا می‌توانی بیشتر با ما و فعالیت‌هایمان آشنا شوی.</p>
+ </div>
+ <div class="card">
+  <h3>هدف ما</h3>
+  <p>ساختن فضایی جذاب، متفاوت و به‌یادماندنی برای مخاطبانمان.</p>
+ </div>
+</section>
+
+<section class="page" id="content">
+ <h1 class="page-heading">محتوا</h1>
+ <p class="subtitle english">OUR CONTENT</p>
+ <div class="card">
+  <div class="icon">✧</div>
+  <h3>مطالب و پست‌ها</h3>
+  <p>جدیدترین مطالب و فعالیت‌های RAVENORA را از طریق کانال دنبال کن.</p>
+  <p style="margin-top:12px;color:#70b5ff">به‌زودی مطالب بیشتری اینجا قرار می‌گیرند.</p>
+ </div>
+</section>
+
+<section class="page" id="contact">
+ <h1 class="page-heading">ارتباط با ما</h1>
+ <p class="subtitle english">GET IN TOUCH</p>
+ <div class="card">
+  <h3>همراه ما باش</h3>
+  <p>برای دنبال کردن فعالیت‌ها و دریافت مطالب جدید، به کانال رسمی ما سر بزن.</p>
+  <a class="contact-link" href="https://rubika.ir/" target="_blank">
+   <span>کانال روبیکا</span><span>↗</span>
+  </a>
+ </div>
+ <div class="card">
+  <div class="info-row"><span>نام مجموعه</span><span class="english">RAVENORA</span></div>
+  <div class="info-row"><span>وب‌سایت</span><span class="english">Official</span></div>
+ </div>
+</section>
+
+<footer class="english">© 2026 RAVENORA. ALL RIGHTS RESERVED.</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">
+  <span class="nav-icon">⌂</span>خانه
+ </button>
+ <button onclick="showPage('about',this)">
+  <span class="nav-icon">◈</span>درباره ما
+ </button>
+ <button onclick="showPage('content',this)">
+  <span class="nav-icon">▤</span>محتوا
+ </button>
+ <button onclick="showPage('contact',this)">
+  <span class="nav-icon">✉</span>ارتباط
+ </button>
+</nav>
+
+<script>
+function showPage(id,btn) {
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ else {
+  const buttons=[...document.querySelectorAll('nav button')];
+  const ids=['home','about','content','contact'];
+  buttons[ids.indexOf(id)].classList.add('active');
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
